@@ -1,5 +1,5 @@
 /* =====================================================================================
- * F30Fx – Hiệu ứng pháo hoa & pháo giấy (confetti) cho FAST 30 Năm. Không dùng thư viện ngoài.
+ * F30Fx – Hiệu ứng pháo hoa & pháo giấy (confetti) cho Công ty Demo ABC 30 Năm. Không dùng thư viện ngoài.
  *
  *   const ctl = F30Fx.ambient('canvas-id', { palette: 'gala' | 'gold', every: [900, 2200] });
  *   ctl.start(); ctl.burst(3); ctl.stop();       // pháo hoa nền nhẹ cho slide

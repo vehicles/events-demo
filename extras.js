@@ -1,4 +1,4 @@
-// ==================== F30N EXTRAS ====================
+// ==================== Demo ABC EXTRAS ====================
 // Nạp SAU app-fixed.js. Gồm:
 //  - Mã QR trên thẻ đại biểu (mở thẻ qua link ?the=MÃ)
 //  - Tải thẻ đại biểu thành ảnh PNG (vẽ trực tiếp bằng Canvas, chạy tốt trên điện thoại)
@@ -133,7 +133,7 @@ function badgeLoadImage(src) {
 }
 
 function badgeInitials(name) {
-    const words = String(name || 'FAST 30').trim().split(/\s+/).filter(Boolean);
+    const words = String(name || 'Công ty Demo ABC 30').trim().split(/\s+/).filter(Boolean);
     return (words.length >= 2 ? words[words.length - 2][0] + words[words.length - 1][0] : (words[0] || 'F').slice(0, 2)).toUpperCase();
 }
 
@@ -187,7 +187,7 @@ async function renderBadgeCanvas(d) {
     c.fillRect(0, 148, W, 3);
     c.fillStyle = F30Theme.color('#FDE047');
     c.font = `800 38px ${FF}`;
-    c.fillText('FAST 30 NĂM', PAD, 68);
+    c.fillText('DEMO ABC 30 NĂM', PAD, 68);
     c.font = `700 32px ${FF}`;
     c.fillStyle = 'rgba(253,224,71,0.85)';
     c.fillText('1997 – 2027', PAD, 112);
@@ -457,7 +457,7 @@ function showBadgePreview(dataUrl, blob, fileName) {
             <span class="font-display font-extrabold text-fast-sun">Ảnh thẻ của bạn</span>
             <button type="button" onclick="closeBadgePreview()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-2xl leading-none" aria-label="Đóng">×</button>
         </div>
-        <img src="${dataUrl}" alt="Thẻ đại biểu FAST 30 Năm" class="max-w-full max-h-[62vh] w-auto rounded-2xl shadow-2xl" style="-webkit-touch-callout: default; user-select: auto;">
+        <img src="${dataUrl}" alt="Thẻ đại biểu Công ty Demo ABC 30 Năm" class="max-w-full max-h-[62vh] w-auto rounded-2xl shadow-2xl" style="-webkit-touch-callout: default; user-select: auto;">
         <div class="w-full max-w-md px-4 py-3 rounded-2xl bg-fast-sun/15 border border-fast-sun/40 text-sm text-center leading-relaxed">
             👆 <strong>Nhấn giữ vào ảnh</strong> rồi chọn <strong>${isIOS ? '“Lưu vào Ảnh”' : '“Tải xuống ảnh” / “Lưu hình ảnh”'}</strong>
             ${inApp ? '<div class="mt-1.5 text-xs text-amber-200">Đang mở trong Zalo/Facebook: nếu không lưu được, bấm <strong>⋯</strong> → <strong>Mở bằng trình duyệt</strong> rồi thử lại.</div>' : ''}
@@ -475,7 +475,7 @@ function shareBadgePreview() {
     if (!badgePreviewData) return;
     const { blob, fileName } = badgePreviewData;
     const file = new File([blob], fileName, { type: 'image/png' });
-    navigator.share({ files: [file], title: 'Thẻ đại biểu FAST 30 Năm' }).catch(err => {
+    navigator.share({ files: [file], title: 'Thẻ đại biểu Công ty Demo ABC 30 Năm' }).catch(err => {
         if (err?.name !== 'AbortError') showToast('Không mở được chia sẻ. Hãy nhấn giữ vào ảnh để lưu.');
     });
 }
@@ -508,7 +508,7 @@ function ensureWinnersWallModal() {
         <div class="relative h-full flex flex-col">
             <div class="shrink-0 px-4 sm:px-10 pt-5 pb-3 flex items-center justify-between gap-3">
                 <div class="min-w-0">
-                    <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-amber-200/90">FAST 30 Năm · Lucky Draw</div>
+                    <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-amber-200/90">Công ty Demo ABC 30 Năm · Lucky Draw</div>
                     <h2 class="font-display font-black text-2xl sm:text-5xl f30-shine leading-[1.25] pb-1">🏆 Bảng vàng trúng thưởng</h2>
                 </div>
                 <div class="flex items-center gap-2 shrink-0">
@@ -666,7 +666,7 @@ function buildReelCoverSlideHtml() {
         <div class="f30-enter text-center space-y-2 sm:space-y-4 px-2">
             <div>
                 <div class="text-xs sm:text-sm font-extrabold uppercase tracking-[0.3em] text-amber-200/90">Kỷ niệm 30 năm thành lập · 1997 – 2027</div>
-                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl leading-[1.25] pt-3 f30-shine">FAST 30 NĂM</h2>
+                <h2 class="font-display font-black text-5xl sm:text-7xl lg:text-8xl leading-[1.25] pt-3 f30-shine">DEMO ABC 30 NĂM</h2>
                 <p class="f30-slogan"><span class="f30-slogan-line"></span><span class="f30-slogan-txt"><b>Dấu Ấn Hành Trình</b><i>–</i><b>Tỏa Sáng Tương Lai</b></span><span class="f30-slogan-line r"></span></p>
             </div>
             <div>
@@ -674,7 +674,7 @@ function buildReelCoverSlideHtml() {
                 <div data-reel-cd class="flex items-end justify-center gap-1.5 sm:gap-4 font-display font-black tabular-nums"></div>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-                <span class="px-3 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-fast-ink/70 border border-fast-sun/40 text-fast-sun font-display font-extrabold text-sm sm:text-2xl">${people} FASTer</span>
+                <span class="px-3 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-fast-ink/70 border border-fast-sun/40 text-fast-sun font-display font-extrabold text-sm sm:text-2xl">${people} thành viên</span>
                 ${rel ? `<span class="px-3 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-white/10 border border-white/20 font-semibold text-xs sm:text-xl">cùng ${rel} người thân</span>` : ''}
                 <span class="px-3 sm:px-4 py-1 sm:py-1.5 rounded-2xl bg-white/10 border border-white/20 font-semibold text-xs sm:text-xl">3 miền · FHN · FDN · FSG</span>
             </div>

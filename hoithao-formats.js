@@ -1,4 +1,4 @@
-// ==================== F30N · THỂ THỨC HỘI THAO (chọn thể thức + tạo lịch cho từng môn) ====================
+// ==================== Demo ABC · THỂ THỨC HỘI THAO (chọn thể thức + tạo lịch cho từng môn) ====================
 // Nạp TRƯỚC app-fixed.js. Các hàm ở đây chỉ dùng biến của app-fixed.js (sportTournamentsData, activeSportTourney...)
 // lúc chạy, nên thứ tự nạp không ảnh hưởng.
 // Dữ liệu: f30nSportTournaments/{môn}/fmt = { type, cfg, builtSig } (chỉ BTC ghi, như phần còn lại của node môn).

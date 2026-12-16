@@ -783,9 +783,9 @@ function celebrateRemoteLuckyWinners(list) {
 // ==================== 4. CÂY PHÒNG BAN, CHUẨN HÓA & KIỂM TRA DỮ LIỆU ĐẦU VÀO ====================
 const ALLOWED_BRANCH_CODES = new Set(['FHN', 'FDN', 'FSG']);
 const ALLOWED_GROUPS = new Set([
-    'CBNV FAST Hà Nội (FHN)',
-    'CBNV FAST Đà Nẵng (FDN)',
-    'CBNV FAST TP.HCM (FSG)'
+    'CBNV Công ty Demo ABC Hà Nội (FHN)',
+    'CBNV Công ty Demo ABC Đà Nẵng (FDN)',
+    'CBNV Công ty Demo ABC TP.HCM (FSG)'
 ]);
 
 function populateDepartmentDropdownForForm(prefix, branchCode, selectedValue = '') {
@@ -1355,7 +1355,7 @@ function switchPageView(view, subTab = null) {
         setActiveDesktopNav(`nav-link-${targetView}`);
     }
     if (targetView === 'about') {
-        renderHonorView();   // Con người FAST (vinh danh) nằm ở trang Về F30N
+        renderHonorView();   // Con người Công ty Demo ABC (vinh danh) nằm ở trang Về Demo ABC
     }
 
     if (targetView === 'register') {
@@ -1409,7 +1409,7 @@ let isManualNavScrolling = false;
 let manualNavScrollTimer = null;
 
 function navigateToHomeSection(sectionId) {
-    // Khối có thể nằm ở trang khác (vd. Ban chỉ đạo đã chuyển sang trang "Về F30N")
+    // Khối có thể nằm ở trang khác (vd. Ban chỉ đạo đã chuyển sang trang "Về Demo ABC")
     const owner = document.getElementById(sectionId)?.closest('[data-view]')?.dataset.view || 'home';
     if (currentPageView !== owner) {
         switchPageView(owner);
@@ -1736,7 +1736,7 @@ function getDelegateAvatarSrc(item) {
 
 const initialsAvatarCache = new Map();
 function buildInitialsAvatarDataUrl(rawName) {
-    const words = String(rawName || 'FAST 30').trim().split(/\s+/).filter(Boolean);
+    const words = String(rawName || 'Công ty Demo ABC 30').trim().split(/\s+/).filter(Boolean);
     const initials = (words.length >= 2 ? words[words.length - 2][0] + words[words.length - 1][0] : (words[0] || 'F').slice(0, 2)).toUpperCase();
     if (initialsAvatarCache.has(initials)) return initialsAvatarCache.get(initials);
     const safe = initials.replace(/[&<>"']/g, '');
@@ -1868,7 +1868,7 @@ function buildDelegateBadgeCardHtml(item) {
                 <div class="flex items-center gap-2 min-w-0">
                     ${buildFast30CardLogoHtml()}
                     <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-fast-sun truncate">
-                        FAST 30 NĂM<br>1997–2027
+                        DEMO ABC 30 NĂM<br>1997–2027
                     </span>
                 </div>
                 <span class="px-3 py-1 rounded-full bg-fast-orange text-white font-mono text-xs sm:text-sm font-extrabold shadow whitespace-nowrap shrink-0">
@@ -1896,7 +1896,7 @@ function buildDelegateBadgeCardHtml(item) {
                         </div>
 
                         <p class="text-sm text-teal-100 font-semibold">
-                            ${escapeHTML(item.role || item.group || 'CBNV FAST')}
+                            ${escapeHTML(item.role || item.group || 'CBNV Công ty Demo ABC')}
                         </p>
                         <p class="text-xs sm:text-sm text-amber-200/95 font-medium">
                             FLC Quảng Bình · 09–12/07/2027
@@ -2019,7 +2019,7 @@ async function handlePageRegistrationSubmit(event) {
     event.preventDefault();
 
     if (!registrationOpen && !isAdminLoggedIn) {
-        alert('Cổng đăng ký hiện đang đóng. Vui lòng liên hệ đầu mối chi nhánh / Ban Chỉ Đạo F30N.');
+        alert('Cổng đăng ký hiện đang đóng. Vui lòng liên hệ đầu mối chi nhánh / Ban Chỉ Đạo Demo ABC.');
         return;
     }
 
@@ -2164,7 +2164,7 @@ async function handlePageRegistrationSubmit(event) {
     } catch (error) {
         console.error("Lỗi lưu đăng ký trang riêng:", error);
         if (error && error.code === 'PERMISSION_DENIED') {
-            alert("Số điện thoại này đã được đăng ký (hoặc yêu cầu bị từ chối). Nếu bạn chưa đăng ký, vui lòng liên hệ đầu mối chi nhánh / Ban Chỉ Đạo F30N.");
+            alert("Số điện thoại này đã được đăng ký (hoặc yêu cầu bị từ chối). Nếu bạn chưa đăng ký, vui lòng liên hệ đầu mối chi nhánh / Ban Chỉ Đạo Demo ABC.");
         } else {
             alert("Có lỗi xảy ra khi lưu thông tin lên Firebase, vui lòng kiểm tra lại.");
         }
@@ -2316,7 +2316,7 @@ function renderSportsPagination(totalItems) {
 function buildPortraitMemberCardHtml(item, badgeLabel, badgeClass = 'bg-fast-dark text-white') {
     const avatarSrc = getDelegateAvatarSrc(item);
     const branch = getMemberBranch(item);
-    const deptOrSub = item.role || item.group || branch || 'CBNV FAST';
+    const deptOrSub = item.role || item.group || branch || 'CBNV Công ty Demo ABC';
     const busLabel = normalizeBusLabel(item.bus);
     const adminBtns = (isAdminLoggedIn && currentPageView === 'delegates') ? `
         <div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-xs">
@@ -2365,7 +2365,7 @@ function renderSportsView() {
     const fsgSportCount = allSportAthletes.filter(d => getMemberBranch(d) === 'FSG').length;
 
     const eyebrowEl = document.getElementById('sport-hero-eyebrow');
-    if (eyebrowEl) eyebrowEl.textContent = `● ${currentSportTab.toUpperCase()} · HỘI THAO FAST 30 NĂM`;
+    if (eyebrowEl) eyebrowEl.textContent = `● ${currentSportTab.toUpperCase()} · HỘI THAO DEMO ABC 30 NĂM`;
     const heroTotEl = document.getElementById('sport-hero-total');
     if (heroTotEl) heroTotEl.textContent = allSportAthletes.length;
 
@@ -2603,12 +2603,12 @@ function renderSportDisciplinePanel(sportName, athletes) {
         panel.innerHTML = `
             <div class="rounded-3xl p-5 sm:p-6 bg-gradient-to-r from-fast-deeper to-fast-primary text-white border border-fast-gold/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                 <div class="space-y-1">
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-fast-sun">GIẢI PICKLEBALL FAST 30</span>
-                    <h3 class="font-display font-extrabold text-lg sm:text-xl">Cổng Giải Đấu Pickleball FAST 30</h3>
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-fast-sun">GIẢI PICKLEBALL DEMO ABC 30</span>
+                    <h3 class="font-display font-extrabold text-lg sm:text-xl">Cổng Giải Đấu Pickleball Công ty Demo ABC 30</h3>
                     <p class="text-xs text-teal-50/90">Xem chi tiết giải đấu, thể thức & bảng đấu Pickleball tại trang riêng của môn.</p>
                 </div>
                 <button type="button" onclick="openSportTournamentPage('Pickleball')" class="px-5 py-3 rounded-2xl btn-fast-orange text-xs sm:text-sm font-extrabold shadow-md shrink-0 text-center">
-                    Mở trang giải Pickleball FAST 30 →
+                    Mở trang giải Pickleball Công ty Demo ABC 30 →
                 </button>
             </div>
             ${buildStandingsTableHtml('Pickleball', athletes)}
@@ -3150,7 +3150,7 @@ async function performLookup(query) {
             <p class="text-xs text-fast-textMuted mb-2">Tìm thấy <strong>${nameMatches.length}</strong> người. Chọn để xem thẻ:</p>
             <div class="space-y-2 max-h-[55vh] overflow-y-auto pr-1">${rows}</div>${more}`;
     } else {
-        resultDiv.innerHTML = `<div class="p-4 rounded-2xl bg-fast-body border border-fast-border text-center text-xs text-slate-600">Không tìm thấy thông tin đăng ký. Hãy thử nhập họ tên (có hoặc không dấu) hoặc mã FAST30-… bạn đã nhận khi đăng ký. Nếu vẫn không thấy, liên hệ đầu mối chi nhánh hoặc Ban Chỉ Đạo F30N.</div>`;
+        resultDiv.innerHTML = `<div class="p-4 rounded-2xl bg-fast-body border border-fast-border text-center text-xs text-slate-600">Không tìm thấy thông tin đăng ký. Hãy thử nhập họ tên (có hoặc không dấu) hoặc mã FAST30-… bạn đã nhận khi đăng ký. Nếu vẫn không thấy, liên hệ đầu mối chi nhánh hoặc Ban Chỉ Đạo Demo ABC.</div>`;
     }
 }
 
@@ -3575,7 +3575,7 @@ function openEditModal(firebaseKey, mode = 'admin') {
     if (!delegate) return;
     editModalMode = mode;
 
-    const groupVal = delegate.group || 'CBNV FAST Hà Nội (FHN)';
+    const groupVal = delegate.group || 'CBNV Công ty Demo ABC Hà Nội (FHN)';
     document.getElementById('edit-firebase-key').value = firebaseKey;
     document.getElementById('edit-name').value = delegate.name || '';
     const editCompEl = document.getElementById('edit-company');
@@ -4086,16 +4086,16 @@ document.addEventListener('fullscreenchange', syncReelFullscreenLabel);
 
 // Danh sách trình chiếu: xếp theo đoàn (FHN → FDN → FSG) rồi theo tên; mỗi đoàn mở đầu bằng 1 slide giới thiệu
 const REEL_BRANCH_META = {
-    FHN: { title: 'Đoàn Hà Nội', city: 'FAST Hà Nội' },
-    FDN: { title: 'Đoàn Đà Nẵng', city: 'FAST Đà Nẵng' },
-    FSG: { title: 'Đoàn Sài Gòn', city: 'FAST TP. Hồ Chí Minh' }
+    FHN: { title: 'Đoàn Hà Nội', city: 'Công ty Demo ABC Hà Nội' },
+    FDN: { title: 'Đoàn Đà Nẵng', city: 'Công ty Demo ABC Đà Nẵng' },
+    FSG: { title: 'Đoàn Sài Gòn', city: 'Công ty Demo ABC TP. Hồ Chí Minh' }
 };
 let reelFx = null;
 let reelRenderedKey = '';
 
 function getReelEligibleDelegates() {
     const branches = reelBranchFilter === 'ALL' ? ['FHN', 'FDN', 'FSG'] : [reelBranchFilter];
-    // Slide bìa (màn chờ): FAST 30 NĂM + đếm ngược + số FASTer, mở đầu mỗi vòng clip
+    // Slide bìa (màn chờ): DEMO ABC 30 NĂM + đếm ngược + số thành viên Demo ABC, mở đầu mỗi vòng clip
     const seq = allDelegatesData.length && typeof buildReelCoverSlideHtml === 'function' ? [{ __cover: true }] : [];
     branches.forEach(b => {
         const members = allDelegatesData
@@ -4121,7 +4121,7 @@ function buildReelIntroSlideHtml(intro) {
             </h2>
             <p class="text-base sm:text-2xl text-teal-100 font-semibold">${escapeHTML(meta.city)}</p>
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-                <span class="px-4 py-1.5 rounded-2xl bg-fast-ink/80 border border-fast-sun/50 text-fast-sun font-display font-extrabold text-lg sm:text-3xl">${intro.count} FASTer</span>
+                <span class="px-4 py-1.5 rounded-2xl bg-fast-ink/80 border border-fast-sun/50 text-fast-sun font-display font-extrabold text-lg sm:text-3xl">${intro.count} thành viên</span>
                 ${intro.seats > intro.count ? `<span class="px-4 py-1.5 rounded-2xl bg-white/10 border border-white/20 text-white/90 font-semibold text-sm sm:text-xl">cùng ${intro.seats - intro.count} người thân</span>` : ''}
             </div>
         </div>
@@ -4167,7 +4167,7 @@ function renderCurrentReelSlide(restartTimer = true) {
     const isPersonSlide = x => !x.__intro && !x.__cover;
     const totalPeople = reelList.filter(isPersonSlide).length;
     const personNo = reelList.slice(0, reelIndex + 1).filter(isPersonSlide).length;
-    if (counterEl) counterEl.textContent = person.__cover ? `Màn chờ · ${totalPeople} FASTer` : `${personNo} / ${totalPeople}`;
+    if (counterEl) counterEl.textContent = person.__cover ? `Màn chờ · ${totalPeople} thành viên` : `${personNo} / ${totalPeople}`;
     // Slide bìa đã có tiêu đề riêng -> ẩn dòng "ĐÓN CHÀO…" cho thoáng
     const reelHeading = slideEl.previousElementSibling;
     if (reelHeading && reelHeading.tagName === 'H1') reelHeading.classList.toggle('hidden', Boolean(person.__cover));
@@ -4217,13 +4217,13 @@ function renderCurrentReelSlide(restartTimer = true) {
 
             <div class="relative z-10 text-center md:text-left max-w-2xl space-y-1.5 sm:space-y-3 pt-2 md:pt-0">
                 <span class="inline-block px-3 sm:px-4 py-0.5 sm:py-1 rounded-full bg-white/15 border border-fast-sun/50 text-fast-sun text-xs sm:text-xs font-extrabold uppercase tracking-wider">
-                    CHÀO MỪNG FASTer · CHI NHÁNH ${escapeHTML(branch)}
+                    CHÀO MỪNG THÀNH VIÊN · CHI NHÁNH ${escapeHTML(branch)}
                 </span>
                 <h2 class="font-display font-extrabold text-2xl sm:text-4xl lg:text-6xl text-white leading-tight drop-shadow-[0_4px_16px_rgba(0,0,0,0.45)]">
                     ${F30Fx.lettersHtml(person.name || '', escapeHTML, 250, 32)}
                 </h2>
                 <p class="text-xs sm:text-lg text-teal-100 font-medium truncate">
-                    ${escapeHTML(person.role || person.group || 'CBNV FAST')}
+                    ${escapeHTML(person.role || person.group || 'CBNV Công ty Demo ABC')}
                 </p>
                 <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
                     ${sportsText ? `<span class="inline-block px-3 sm:px-4 py-1 sm:py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs sm:text-sm font-bold text-fast-sun">🏅 ${escapeHTML(sportsText)}</span>` : ''}
@@ -4349,7 +4349,7 @@ function updateCountdown() {
     if (distance <= 0) {
         ['cd-days', 'cd-hours', 'cd-minutes', 'cd-seconds'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '00'; });
         const label = document.getElementById('cd-label');
-        if (label && !label.dataset.done) { label.dataset.done = '1'; label.textContent = '🎉 Lễ kỷ niệm 30 năm FAST đang diễn ra!'; }
+        if (label && !label.dataset.done) { label.dataset.done = '1'; label.textContent = '🎉 Lễ kỷ niệm 30 năm Công ty Demo ABC đang diễn ra!'; }
         return;
     }
     document.getElementById('cd-days').textContent = String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
@@ -4390,13 +4390,13 @@ function downloadICS() {
     const icsContent = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//FAST Software//FAST 30 Nam//VI',
+        'PRODID:-//Cong ty Demo ABC//Demo ABC 30 Nam//VI',
         'BEGIN:VEVENT',
         'UID:fast30-flc-quangbinh-4n3d-2027@example.com',
         'DTSTAMP:20261126T080000Z',
         'DTSTART:20270709T010000Z',
         'DTEND:20270712T100000Z',
-        'SUMMARY:FAST 30 Năm (1997–2027) — FLC Quang Binh Beach & Golf Resort (4N3Đ)',
+        'SUMMARY:Công ty Demo ABC 30 Năm (1997–2027) — FLC Quang Binh Beach & Golf Resort (4N3Đ)',
         'LOCATION:FLC Quang Binh Beach & Golf Resort, Hải Ninh, Quảng Ninh, Quảng Bình',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -4405,7 +4405,7 @@ function downloadICS() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'FAST-30-Nam-FLC-Quang-Binh-4N3D-2027.ics';
+    a.download = 'Demo-ABC-30-Nam-FLC-Quang-Binh-4N3D-2027.ics';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -4414,7 +4414,7 @@ function downloadICS() {
 }
 
 const mockupDetails = {
-    polo: { title: 'Áo Polo Đồng Phục FAST 30 Năm', desc: 'Áo polo xanh Teal thêu logo FAST 30 nền trắng viền vàng tại ngực trái.', specs: ['<strong>Chất liệu:</strong> Cá sấu thoáng mát', '<strong>Kích cỡ:</strong> S – 3XL'] },
+    polo: { title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo xanh Teal thêu logo Công ty Demo ABC 30 nền trắng viền vàng tại ngực trái.', specs: ['<strong>Chất liệu:</strong> Cá sấu thoáng mát', '<strong>Kích cỡ:</strong> S – 3XL'] },
     badge: { title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh cá nhân tích hợp mã QR hỗ trợ check-in và kết nối.', specs: ['<strong>Kích thước:</strong> 9cm x 12cm'] },
     stage: { title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED trung tâm tại đêm Gala kỷ niệm 30 năm.', specs: ['<strong>Thời gian:</strong> 18:00 ngày 11/07/2027'] },
     flag: { title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền.', specs: ['<strong>Kích thước cờ:</strong> 0.8m x 2.2m'] }
@@ -4442,9 +4442,9 @@ const resortGallery = [
 ];
 
 const mockupGallery = [
-    { key: 'polo', src: 'assets/polo-30.webp', title: 'Áo Polo Đồng Phục FAST 30 Năm', desc: 'Áo polo xanh Teal (var(--th-00979c,#00979C)) phối viền cam (var(--th-ff6b35,#FF6B35)), logo FAST 30 Năm thêu ngực trái.' },
-    { key: 'badge', src: 'assets/badge-30.webp', title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh FAST 30 Năm tông Teal – Vàng kim kèm ảnh chân dung và mã QR.' },
-    { key: 'stage', src: 'assets/stage-30.webp', title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED sân khấu Gala với logo FAST 30 Năm và thông điệp "Am hiểu nghiệp vụ, Tận tâm đồng hành".' },
+    { key: 'polo', src: 'assets/polo-30.webp', title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo xanh Teal (var(--th-00979c,#00979C)) phối viền cam (var(--th-ff6b35,#FF6B35)), logo Công ty Demo ABC 30 Năm thêu ngực trái.' },
+    { key: 'badge', src: 'assets/badge-30.webp', title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh Công ty Demo ABC 30 Năm tông Teal – Vàng kim kèm ảnh chân dung và mã QR.' },
+    { key: 'stage', src: 'assets/stage-30.webp', title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED sân khấu Gala với logo Công ty Demo ABC 30 Năm và thông điệp "Am hiểu nghiệp vụ, Tận tâm đồng hành".' },
     { key: 'flag', src: 'assets/flag-30.webp', title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền tại Quảng Bình.' }
 ];
 
@@ -4617,7 +4617,7 @@ function closeResortLightbox() {
     document.body.style.overflow = '';
 }
 
-// ==================== 14. BAN CHỈ ĐẠO F30N ====================
+// ==================== 14. BAN CHỈ ĐẠO Demo ABC ====================
 function formatPhone(rawPhone) {
     const clean = String(rawPhone || '').replace(/\D/g, '');
     const formatted = clean.replace(/(\d{4})(\d{3})(\d{3})/, '$1 $2 $3');
@@ -4625,19 +4625,19 @@ function formatPhone(rawPhone) {
 }
 
 const bcdData = {
-    leader: { badge: "TRƯỞNG BAN CHỈ ĐẠO F30N", name: "Anh Phan Quốc Khánh", desc: "Trưởng ban · Chỉ đạo chung toàn bộ chuỗi hoạt động Kỷ niệm 30 năm FAST", phone: formatPhone("0903406696") },
+    leader: { badge: "TRƯỞNG BAN CHỈ ĐẠO DEMO ABC", name: "Anh Nguyễn Văn An", desc: "Trưởng ban · Chỉ đạo chung toàn bộ chuỗi hoạt động Kỷ niệm 30 năm Công ty Demo ABC", phone: formatPhone("0900000001") },
     deputies: [
-        { role: "PHÓ BAN", name: "Anh Phạm Ngọc Hùng", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0913057969") },
-        { role: "PHÓ BAN", name: "Anh Lê Khắc Bình", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0903432001") },
-        { role: "PHÓ BAN", name: "Chị Ninh Thị Tố Uyên", sub: "Phó Ban Chỉ Đạo F30N", phone: formatPhone("0989006042") }
+        { role: "PHÓ BAN", name: "Anh Trần Văn Bình", sub: "Phó Ban Chỉ Đạo Demo ABC", phone: formatPhone("0900000002") },
+        { role: "PHÓ BAN", name: "Anh Lê Văn Cường", sub: "Phó Ban Chỉ Đạo Demo ABC", phone: formatPhone("0900000003") },
+        { role: "PHÓ BAN", name: "Chị Phạm Thị Dung", sub: "Phó Ban Chỉ Đạo Demo ABC", phone: formatPhone("0900000004") }
     ],
     members: [
-        { name: "Chị Nguyễn Thị Mỹ Hồng", tag: "Mảng Marketing, PR", tagColor: "bg-fast-primary text-white", badgeColor: "bg-[#E0F2F1] text-fast-dark", desc: "Phụ trách truyền thông, nhận diện thương hiệu và quan hệ báo chí F30N.", shortTag: "Mktg, PR", phone: formatPhone("0332714417") },
-        { name: "Anh Nguyễn Duy Hiển", tag: "Mảng Marketing, PR", tagColor: "bg-fast-primary text-white", badgeColor: "bg-[#E0F2F1] text-fast-dark", desc: "Phụ trách truyền thông số và ấn phẩm sự kiện F30N.", shortTag: "Mktg, PR", phone: formatPhone("0972973999") },
-        { name: "Chị Nguyễn Thị Minh Nguyệt", tag: "Kỷ yếu, PR nội bộ", tagColor: "bg-[#9A6B16] text-white", badgeColor: "bg-[#FEF3C7] text-[#92400E]", desc: "Phụ trách biên tập Kỷ yếu 30 năm FAST và truyền thông nội bộ 3 miền.", shortTag: "Kỷ yếu, PR nội bộ", phone: formatPhone("0912000114") },
-        { name: "Anh Nguyễn Thành Đồng", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, điều phối hậu cần nghỉ mát và các giải văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0903400131") },
-        { name: "Anh Hoàng Minh Quang", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách tư liệu kỷ yếu, hành trình nghỉ mát 3 miền và hội thao – văn nghệ.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0903664886") },
-        { name: "Anh Bùi Quang Thành", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, tổ chức nghỉ mát và phong trào văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0913391403") }
+        { name: "Chị Hoàng Thị Hà", tag: "Mảng Marketing, PR", tagColor: "bg-fast-primary text-white", badgeColor: "bg-[#E0F2F1] text-fast-dark", desc: "Phụ trách truyền thông, nhận diện thương hiệu và quan hệ báo chí Demo ABC.", shortTag: "Mktg, PR", phone: formatPhone("0900000005") },
+        { name: "Anh Vũ Văn Khoa", tag: "Mảng Marketing, PR", tagColor: "bg-fast-primary text-white", badgeColor: "bg-[#E0F2F1] text-fast-dark", desc: "Phụ trách truyền thông số và ấn phẩm sự kiện Demo ABC.", shortTag: "Mktg, PR", phone: formatPhone("0900000006") },
+        { name: "Chị Đỗ Thị Lan", tag: "Kỷ yếu, PR nội bộ", tagColor: "bg-[#9A6B16] text-white", badgeColor: "bg-[#FEF3C7] text-[#92400E]", desc: "Phụ trách biên tập Kỷ yếu 30 năm Công ty Demo ABC và truyền thông nội bộ 3 miền.", shortTag: "Kỷ yếu, PR nội bộ", phone: formatPhone("0900000007") },
+        { name: "Anh Bùi Văn Minh", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, điều phối hậu cần nghỉ mát và các giải văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0900000008") },
+        { name: "Anh Đặng Văn Nam", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách tư liệu kỷ yếu, hành trình nghỉ mát 3 miền và hội thao – văn nghệ.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0900000009") },
+        { name: "Anh Ngô Văn Phúc", tag: "Kỷ yếu, Nghỉ mát, Văn thể", tagColor: "bg-fast-orange text-white", badgeColor: "bg-[#FFEDD5] text-[#C2410C]", desc: "Phụ trách nội dung kỷ yếu, tổ chức nghỉ mát và phong trào văn thể.", shortTag: "Kỷ yếu, Nghỉ mát, Văn thể", phone: formatPhone("0900000010") }
     ]
 };
 
@@ -5424,7 +5424,7 @@ function exportCurrentSportCSV() {
     if (!requireAdminAuth('kết xuất danh sách thể thao')) return;
     const list = getFilteredSportList();
     if (!list.length) {
-        showToast(`Không có FASTer nào ở môn ${currentSportTab} để kết xuất.`);
+        showToast(`Không có thành viên nào ở môn ${currentSportTab} để kết xuất.`);
         return;
     }
 
@@ -5491,9 +5491,9 @@ async function generateMockDelegates(totalCount = 215) {
         ];
 
         const branches = [
-            { code: 'FHN', group: 'CBNV FAST Hà Nội (FHN)', weight: 0.45 },
-            { code: 'FSG', group: 'CBNV FAST TP.HCM (FSG)', weight: 0.35 },
-            { code: 'FDN', group: 'CBNV FAST Đà Nẵng (FDN)', weight: 0.20 }
+            { code: 'FHN', group: 'CBNV Công ty Demo ABC Hà Nội (FHN)', weight: 0.45 },
+            { code: 'FSG', group: 'CBNV Công ty Demo ABC TP.HCM (FSG)', weight: 0.35 },
+            { code: 'FDN', group: 'CBNV Công ty Demo ABC Đà Nẵng (FDN)', weight: 0.20 }
         ];
 
         const travels = [
@@ -5719,7 +5719,7 @@ function buildLuckyDrawCardHtml(person, prizeName, slotText, isWinner = false) {
                 <div class="flex items-center gap-3 min-w-0">
                     ${buildFast30CardLogoHtml()}
                     <span class="text-xs sm:text-base font-extrabold uppercase tracking-wider sm:tracking-[0.14em] text-fast-sun truncate">
-                        FAST 30 NĂM · 1997–2027
+                        DEMO ABC 30 NĂM · 1997–2027
                     </span>
                 </div>
                 <span class="px-4 sm:px-6 py-1.5 sm:py-2 rounded-full bg-fast-orange text-white font-mono text-base sm:text-2xl lg:text-3xl font-black tracking-wider shadow-lg whitespace-nowrap shrink-0">
@@ -5752,7 +5752,7 @@ function buildLuckyDrawCardHtml(person, prizeName, slotText, isWinner = false) {
                             ${escapeHTML(person.name || '')}
                         </h4>
                         <p class="text-base sm:text-xl lg:text-2xl text-teal-100 font-semibold">
-                            ${escapeHTML(person.role || person.group || 'CBNV FAST')}
+                            ${escapeHTML(person.role || person.group || 'CBNV Công ty Demo ABC')}
                         </p>
                         <p class="text-xs sm:text-base text-amber-200/95 font-medium">
                             FLC Quảng Bình · 09–12/07/2027
@@ -5778,10 +5778,10 @@ function buildFast30CardLogoHtml() {
 
 // ==================== 17. VINH DANH THÂM NIÊN (6 Ô TRANG CHỦ TỰ ĐỔI 5S + SLIDE) ====================
 const HONOR_SHOWCASE_META = {
-    '5 năm':  { badge: 'THÂM NIÊN 5 NĂM',  title: 'Thâm Niên 5 Năm',  desc: 'Ghi nhận 5 năm nhiệt huyết đồng hành cùng đại gia đình FAST.', badgeBg: 'bg-fast-primary text-white', ring: 'from-fast-primary to-fast-dark' },
+    '5 năm':  { badge: 'THÂM NIÊN 5 NĂM',  title: 'Thâm Niên 5 Năm',  desc: 'Ghi nhận 5 năm nhiệt huyết đồng hành cùng đại gia đình Công ty Demo ABC.', badgeBg: 'bg-fast-primary text-white', ring: 'from-fast-primary to-fast-dark' },
     '10 năm': { badge: 'THÂM NIÊN 10 NĂM', title: 'Thâm Niên 10 Năm', desc: 'Một thập kỷ gắn bó, trưởng thành và kiến tạo giá trị bền vững.', badgeBg: 'bg-fast-dark text-white', ring: 'from-fast-primary to-fast-deeper' },
     '15 năm': { badge: 'THÂM NIÊN 15 NĂM', title: 'Thâm Niên 15 Năm', desc: 'Mười lăm năm bền bỉ cống hiến và lan tỏa văn hóa tận tâm.', badgeBg: 'bg-fast-dark text-white', ring: 'from-[#00797D] to-fast-ink' },
-    '20 năm': { badge: 'THÂM NIÊN 20 NĂM', title: 'Thâm Niên 20 Năm', desc: 'Hai thập kỷ vững vàng đặt nền móng cho sự phát triển của FAST.', badgeBg: 'bg-[#8A6A10] text-white', ring: 'from-fast-dark via-fast-dark to-[#8A6A10]' },
+    '20 năm': { badge: 'THÂM NIÊN 20 NĂM', title: 'Thâm Niên 20 Năm', desc: 'Hai thập kỷ vững vàng đặt nền móng cho sự phát triển của Công ty Demo ABC.', badgeBg: 'bg-[#8A6A10] text-white', ring: 'from-fast-dark via-fast-dark to-[#8A6A10]' },
     '25 năm': { badge: 'THÂM NIÊN 25 NĂM', title: 'Thâm Niên 25 Năm', desc: 'Cột mốc bạc 25 năm kiên định, dẫn dắt qua nhiều thế hệ sản phẩm.', badgeBg: 'bg-[#B8860B] text-white', ring: 'from-[#B8860B] to-fast-dark' },
     '30 năm': { badge: 'THÂM NIÊN 30 NĂM', title: 'Thâm Niên 30 Năm', desc: 'Những người tiên phong đồng hành trọn vẹn 3 thập kỷ 1997 – 2027.', badgeBg: 'bg-fast-gold text-fast-ink', ring: 'from-fast-gold via-[#B8860B] to-fast-dark' }
 };
@@ -5855,7 +5855,7 @@ function buildHonorCardContentHtml(milestone, activeIdx) {
                 <img src="${avatarSrc}" ${getAvatarImgAttrs(activeEntry.matchedDelegate)} alt="${escapeHTML(activeEntry.name)}" class="w-full h-full object-cover">
                 <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-fast-ink/95 via-fast-ink/65 to-transparent p-3.5 pt-10 text-white">
                     <div class="font-display font-extrabold text-sm sm:text-base leading-tight truncate">${escapeHTML(activeEntry.name)}</div>
-                    <div class="text-xs text-amber-200 font-semibold truncate">${escapeHTML([activeEntry.role, branch].filter(Boolean).join(' · ') || 'FASTer')}</div>
+                    <div class="text-xs text-amber-200 font-semibold truncate">${escapeHTML([activeEntry.role, branch].filter(Boolean).join(' · ') || 'Thành viên')}</div>
                 </div>
             `;
         } else {
@@ -5880,8 +5880,8 @@ function buildHonorCardContentHtml(milestone, activeIdx) {
     }
 
     const countChip = total > 0
-        ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-xl bg-fast-ink/85 border border-fast-sun/50 text-fast-sun text-xs font-extrabold backdrop-blur-sm">${safeIdx + 1} / ${total} FASTer</span>`
-        : `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-xl bg-black/40 text-white/90 text-xs font-bold backdrop-blur-sm">0 FASTer</span>`;
+        ? `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-xl bg-fast-ink/85 border border-fast-sun/50 text-fast-sun text-xs font-extrabold backdrop-blur-sm">${safeIdx + 1} / ${total} thành viên</span>`
+        : `<span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-xl bg-black/40 text-white/90 text-xs font-bold backdrop-blur-sm">0 thành viên</span>`;
 
     return `
         <div>
@@ -6007,7 +6007,7 @@ function buildHonorIntroSlideHtml(intro) {
             </div>
             <p class="text-base sm:text-2xl text-teal-100 font-semibold max-w-2xl mx-auto">${escapeHTML(meta.desc || '')}</p>
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
-                <span class="px-4 py-1.5 rounded-2xl bg-fast-ink/80 border border-fast-sun/50 text-fast-sun font-display font-extrabold text-lg sm:text-3xl">${intro.count} FASTer</span>
+                <span class="px-4 py-1.5 rounded-2xl bg-fast-ink/80 border border-fast-sun/50 text-fast-sun font-display font-extrabold text-lg sm:text-3xl">${intro.count} thành viên</span>
                 <span class="px-4 py-1.5 rounded-2xl bg-white/10 border border-white/20 text-white/90 font-semibold text-sm sm:text-xl">đồng hành từ ${HONOR_EVENT_YEAR - years}</span>
             </div>
         </div>
@@ -6029,7 +6029,7 @@ function buildHonorSlideCardHtml(entry) {
             <div class="px-4 sm:px-8 py-3 bg-fast-ink/80 border-b border-fast-gold/35 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 min-w-0">
                     ${buildFast30CardLogoHtml()}
-                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-fast-sun truncate">FAST 30 NĂM · 1997–2027</span>
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-fast-sun truncate">DEMO ABC 30 NĂM · 1997–2027</span>
                 </div>
                 <span class="px-3 py-1 rounded-full ${meta.badgeBg} text-xs sm:text-sm font-extrabold shadow whitespace-nowrap shrink-0">${escapeHTML(meta.badge)}</span>
             </div>
@@ -6051,8 +6051,8 @@ function buildHonorSlideCardHtml(entry) {
                     <h4 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight break-words">
                         ${F30Fx.lettersHtml(item.name || '', escapeHTML, 250, 32)}
                     </h4>
-                    <p class="text-sm sm:text-lg text-teal-100 font-semibold">${escapeHTML(item.role || item.group || 'CBNV FAST')}</p>
-                    <p class="text-sm sm:text-base text-amber-200 font-bold">Đồng hành cùng FAST từ ${HONOR_EVENT_YEAR - years}</p>
+                    <p class="text-sm sm:text-lg text-teal-100 font-semibold">${escapeHTML(item.role || item.group || 'CBNV Công ty Demo ABC')}</p>
+                    <p class="text-sm sm:text-base text-amber-200 font-bold">Đồng hành cùng Công ty Demo ABC từ ${HONOR_EVENT_YEAR - years}</p>
                 </div>
 
                 <div class="hidden lg:block shrink-0 font-display font-black text-[8rem] leading-none f30-shine opacity-90">${years}</div>
@@ -6075,16 +6075,16 @@ function buildBlankNameHonorCardHtml(entry) {
             <div class="px-5 sm:px-7 py-3 bg-fast-ink/85 border-b border-fast-gold/35 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                     ${buildFast30CardLogoHtml()}
-                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-fast-sun">FAST 30 NĂM · 1997–2027</span>
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-fast-sun">DEMO ABC 30 NĂM · 1997–2027</span>
                 </div>
                 <span class="px-3 py-1 rounded-full ${meta.badgeBg} text-xs font-extrabold">${escapeHTML(meta.badge)}</span>
             </div>
             <div class="px-6 py-12 sm:py-16 text-center space-y-4">
                 <div class="font-display font-black text-7xl sm:text-9xl leading-none f30-shine">${years}</div>
                 <h4 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-tight break-words">
-                    ${F30Fx.lettersHtml(entry?.name || 'CBNV FAST', escapeHTML, 250, 32)}
+                    ${F30Fx.lettersHtml(entry?.name || 'CBNV Công ty Demo ABC', escapeHTML, 250, 32)}
                 </h4>
-                <p class="text-sm sm:text-base text-amber-200 font-bold">Đồng hành cùng FAST từ ${HONOR_EVENT_YEAR - years}</p>
+                <p class="text-sm sm:text-base text-amber-200 font-bold">Đồng hành cùng Công ty Demo ABC từ ${HONOR_EVENT_YEAR - years}</p>
             </div>
         </div>
     `;
@@ -6302,7 +6302,7 @@ function renderHonorAdminTable() {
 
     const titleEl = document.getElementById('honor-current-title');
     if (titleEl) {
-        titleEl.textContent = `Vinh danh FASTer thâm niên ${currentHonorTab}`;
+        titleEl.textContent = `Vinh danh thành viên thâm niên ${currentHonorTab}`;
     }
 
     const list = getHonorFilteredList(currentHonorTab, 'ALL', currentHonorSearch);
@@ -6634,42 +6634,42 @@ function prevHonorSlide() {
 }
 
 
-// ==================== 18. CHUYÊN MỤC CON NGƯỜI FAST (E-MAGAZINE & LIGHTBOX) ====================
+// ==================== 18. CHUYÊN MỤC CON NGƯỜI DEMO ABC (E-MAGAZINE & LIGHTBOX) ====================
 // Hướng dẫn chỉnh sửa ảnh:
 // - Lưu 10 file ảnh vào thư mục `images/stories/` theo đúng tên story-01.jpg -> story-10.jpg
 //   (hoặc đổi trực tiếp đường dẫn `src` và chú thích `caption` ngay trong mảng FAST_STORIES dưới đây).
 const FAST_STORIES = [
     {
         id: 'ba-thap-ky-xoay-van',
-        category: 'CON NGƯỜI FAST · KỶ YẾU 30 NĂM',
-        title: 'Ba Thập Kỷ Xoay Vần: Chuyện Về Những Mái Đầu Muối Tiêu Và Ngọn Lửa Bất Biến Tại FAST',
+        category: 'CON NGƯỜI DEMO ABC · KỶ YẾU 30 NĂM',
+        title: 'Ba Thập Kỷ Xoay Vần: Chuyện Về Những Mái Đầu Muối Tiêu Và Ngọn Lửa Bất Biến Tại Công ty Demo ABC',
         excerpt: 'Từ những hạt mầm gian khó năm 1997, câu chuyện về anh Nguyễn Đông Phong (anh PhongNĐ) đến sự trưởng thành của "Tứ trụ" Kinh doanh – Lập trình – Triển khai – Bảo hành.',
         coverImage: 'assets/phongnd.webp',
-        date: 'Kỷ niệm 30 năm FAST (1997 – 2027)',
+        date: 'Kỷ niệm 30 năm Công ty Demo ABC (1997 – 2027)',
         readTime: '6 phút đọc',
-        author: 'Ban Truyền thông F30N',
+        author: 'Ban Truyền thông Demo ABC',
         chapters: [
             {
                 heading: 'Chương 1: Những Hạt Mầm Gom Góp Từ Thuở Gian Khó 1997',
                 paragraphs: [
-                    'Câu chuyện của chúng ta bắt đầu vào ngày 11/06/1997. Khi ấy, FAST chỉ là một văn phòng nhỏ với vài anh chị trụ cột đời đầu. Tài sản lớn nhất ngày đó không phải là công nghệ tối tân, mà là một ý chí sắt đá và tinh thần "trăm dâu đổ đầu tằm".',
-                    'Chưa có quy trình chuẩn chỉnh, chưa có các khối phòng ban chuyên trách, những người lính tiên phong phải kiêm nhiệm đủ mọi vai trò: sáng bôn ba gõ cửa từng doanh nghiệp để tìm kiếm niềm tin, tối thức trọn đêm thâu bên chiếc máy tính dày cộp để viết từng dòng code, ngày mai lại lặn lội mưa gió đến tận nơi cài đặt, hướng dẫn và sửa lỗi cho khách hàng. Chính sự hy sinh, lăn lộn thực chiến của thế hệ đi trước đã đặt những viên gạch nền móng kiên cố nhất, gieo những hạt mầm đầu tiên cho triết lý sống còn của FAST sau này.'
+                    'Câu chuyện của chúng ta bắt đầu vào ngày 11/06/1997. Khi ấy, Công ty Demo ABC chỉ là một văn phòng nhỏ với vài anh chị trụ cột đời đầu. Tài sản lớn nhất ngày đó không phải là công nghệ tối tân, mà là một ý chí sắt đá và tinh thần "trăm dâu đổ đầu tằm".',
+                    'Chưa có quy trình chuẩn chỉnh, chưa có các khối phòng ban chuyên trách, những người lính tiên phong phải kiêm nhiệm đủ mọi vai trò: sáng bôn ba gõ cửa từng doanh nghiệp để tìm kiếm niềm tin, tối thức trọn đêm thâu bên chiếc máy tính dày cộp để viết từng dòng code, ngày mai lại lặn lội mưa gió đến tận nơi cài đặt, hướng dẫn và sửa lỗi cho khách hàng. Chính sự hy sinh, lăn lộn thực chiến của thế hệ đi trước đã đặt những viên gạch nền móng kiên cố nhất, gieo những hạt mầm đầu tiên cho triết lý sống còn của Công ty Demo ABC sau này.'
                 ],
                 images: []
             },
             {
                 heading: 'Chương 2: Anh PhongNĐ – "Cuốn Sử Ký Sống" Và Mái Tóc Bạc Sáng Tình Đồng Nghiệp',
                 paragraphs: [
-                    'Để rồi, từ những hạt mầm gian khó ấy, có những con người đã đến, ở lại và dành trọn cả thanh xuân để viết nên định nghĩa về "Ngôi nhà thứ hai". Người FAST vẫn thường rỉ tai nhau câu chuyện về anh Nguyễn Đông Phong (anh PhongNĐ) – Phó Giám đốc văn phòng FAST tại TP.HCM (FSG) như một biểu tượng sống động nhất của lòng định lực.',
-                    'Bén duyên với FAST từ năm 2003 sau một lời "rủ rê" tình cờ, chàng kỹ sư tốt nghiệp trường Đại học Kinh tế TP.HCM (UEH) ngày ấy bước vào công ty với mái đầu xanh non và một trái tim đầy hoài bão. Bằng sự nhạy bén và thấu cảm nghiệp vụ sâu sắc, anh nhanh chóng trở thành thủ lĩnh, được bổ nhiệm làm Phó Giám đốc phụ trách mảng Tư vấn Ứng dụng ERP (2004) rồi chuyển sang quản lý phòng Lập trình ứng dụng (2010).',
+                    'Để rồi, từ những hạt mầm gian khó ấy, có những con người đã đến, ở lại và dành trọn cả thanh xuân để viết nên định nghĩa về "Ngôi nhà thứ hai". Người Công ty Demo ABC vẫn thường rỉ tai nhau câu chuyện về anh Nguyễn Đông Phong (anh PhongNĐ) – Phó Giám đốc văn phòng Công ty Demo ABC tại TP.HCM (FSG) như một biểu tượng sống động nhất của lòng định lực.',
+                    'Bén duyên với Công ty Demo ABC từ năm 2003 sau một lời "rủ rê" tình cờ, chàng kỹ sư tốt nghiệp trường Đại học Kinh tế TP.HCM (UEH) ngày ấy bước vào công ty với mái đầu xanh non và một trái tim đầy hoài bão. Bằng sự nhạy bén và thấu cảm nghiệp vụ sâu sắc, anh nhanh chóng trở thành thủ lĩnh, được bổ nhiệm làm Phó Giám đốc phụ trách mảng Tư vấn Ứng dụng ERP (2004) rồi chuyển sang quản lý phòng Lập trình ứng dụng (2010).',
                     'Hơn hai thập kỷ trôi qua, hình ảnh anh PhongNĐ với nước da ngăm, nụ cười hiền hậu và đặc biệt là mái tóc đã bạc trắng đã trở nên quá đỗi thân thương với các Fasters. Mái tóc ấy bạc đi vì những đêm trăn trở cùng anh em bên các dự án lớn, vì những chuyến tàu xe lặn lội đi "chinh chiến" cùng đội ngũ kinh doanh.',
-                    'Nhưng bất chấp thời gian, người ta vẫn thấy một anh Phong trẻ trung, là "tay chơi" thể thao đáng gờm trên mọi mặt trận từ cầu lông, bóng bàn đến vị trí Á quân giải cờ úp. Anh chính là một "cuốn sử ký sống", minh chứng cho thấy: Ở FAST, khi bạn cống hiến bằng cả trái tim, mái tóc có thể hóa muối tiêu, nhưng nụ cười hạnh phúc dưới mái nhà chung sẽ là vĩnh cửu.'
+                    'Nhưng bất chấp thời gian, người ta vẫn thấy một anh Phong trẻ trung, là "tay chơi" thể thao đáng gờm trên mọi mặt trận từ cầu lông, bóng bàn đến vị trí Á quân giải cờ úp. Anh chính là một "cuốn sử ký sống", minh chứng cho thấy: Ở Công ty Demo ABC, khi bạn cống hiến bằng cả trái tim, mái tóc có thể hóa muối tiêu, nhưng nụ cười hạnh phúc dưới mái nhà chung sẽ là vĩnh cửu.'
                 ],
                 images: [
                     {
                         src: 'assets/phongnd.webp',
                         title: 'Anh Nguyễn Đông Phong (Anh PhongNĐ)',
-                        caption: 'Anh Nguyễn Đông Phong – Phó Giám đốc văn phòng FAST tại TP.HCM (FSG) tại Lễ ký kết hợp tác chiến lược cùng đối tác.'
+                        caption: 'Anh Nguyễn Đông Phong – Phó Giám đốc văn phòng Công ty Demo ABC tại TP.HCM (FSG) tại Lễ ký kết hợp tác chiến lược cùng đối tác.'
                     }
                 ]
             },
@@ -6681,14 +6681,14 @@ const FAST_STORIES = [
                         name: 'Khối Kinh doanh (Người mở đường)',
                         text: 'Họ mang bản lĩnh của những chiến binh, đón nhận áp lực thị trường để kết nối và mang về những cơ hội hợp tác chiến lược, biến nhu cầu của khách hàng thành tiếng nói của giải pháp.',
                         images: [
-                            { src: 'assets/kinh-doanh-1.webp', title: 'Khối Kinh doanh — Người mở đường', caption: 'Tập thể Khối Kinh doanh FAST đầy nhiệt huyết và bản lĩnh.' }                            
+                            { src: 'assets/kinh-doanh-1.webp', title: 'Khối Kinh doanh — Người mở đường', caption: 'Tập thể Khối Kinh doanh Công ty Demo ABC đầy nhiệt huyết và bản lĩnh.' }                            
                         ]
                     },
                     {
                         name: 'Khối Lập trình (Kiến trúc sư số)',
                         text: 'Những con người trầm lặng bên bàn phím, số hóa tri thức quản trị phức tạp vào từng dòng code mượt mà, chịu áp lực từng giờ để kiến tạo nên hệ sinh thái sản phẩm thông minh, đón đầu xu hướng.',
                         images: [
-                            { src: 'assets/lt3.webp', title: 'Khối Lập trình — Kiến trúc sư số', caption: 'Đội ngũ Lập trình đứng sau hệ sinh thái giải pháp công nghệ FAST.' },
+                            { src: 'assets/lt3.webp', title: 'Khối Lập trình — Kiến trúc sư số', caption: 'Đội ngũ Lập trình đứng sau hệ sinh thái giải pháp công nghệ Công ty Demo ABC.' },
                             { src: 'assets/fsd.webp', title: 'Khối Lập trình — Sẵn sàng bứt phá', caption: 'Tinh thần quyết tâm và sáng tạo không ngừng của đội ngũ kỹ sư.' }
                         ]
                     },
@@ -6706,7 +6706,7 @@ const FAST_STORIES = [
                         text: 'Điểm tựa bình yên đứng mũi chịu sào trước những lo âu của khách hàng, canh giữ sự ổn định của hệ thống bằng sự điềm tĩnh, giọng nói ân cần và lòng trắc ẩn sâu sắc.',
                         images: [
                             { src: 'assets/bh1.webp', title: 'Khối Bảo hành — Hậu phương trọn chữ "Tâm"', caption: 'Đội ngũ Bảo hành tận tụy đồng hành, chăm sóc khách hàng mỗi ngày.' },
-                            { src: 'assets/bh2.webp', title: 'Khối Bảo hành — Đại gia đình gắn kết', caption: 'Nụ cười ấm áp và tinh thần tận tâm của tập thể Bảo hành FAST.' }
+                            { src: 'assets/bh2.webp', title: 'Khối Bảo hành — Đại gia đình gắn kết', caption: 'Nụ cười ấm áp và tinh thần tận tâm của tập thể Bảo hành Công ty Demo ABC.' }
                         ]
                     }
                 ]
@@ -6714,22 +6714,22 @@ const FAST_STORIES = [
             {
                 heading: 'Chương 4: "Quả Ngọt" Từ Lòng Tận Tụy Và Tiếng Gọi Của Kỷ Nguyên Mới',
                 paragraphs: [
-                    'Đi qua ba thập kỷ xoay vần, quả ngọt lớn nhất của FAST hôm nay không chỉ là hệ sinh thái giải pháp đa dạng, mạng lưới văn phòng trải dài toàn quốc, hay những chiếc cúp Sao Khuê danh giá. Quả ngọt lớn nhất chính là các bạn – những Fasters. Đó là sự gắn kết của hơn 550 con người, là niềm tin trọn vẹn của hơn 68.000 khách hàng lâu năm đã lựa chọn FAST làm người bạn đời trong kinh doanh.'
+                    'Đi qua ba thập kỷ xoay vần, quả ngọt lớn nhất của Công ty Demo ABC hôm nay không chỉ là hệ sinh thái giải pháp đa dạng, mạng lưới văn phòng trải dài toàn quốc, hay những chiếc cúp Sao Khuê danh giá. Quả ngọt lớn nhất chính là các bạn – những Fasters. Đó là sự gắn kết của hơn 550 con người, là niềm tin trọn vẹn của hơn 68.000 khách hàng lâu năm đã lựa chọn Công ty Demo ABC làm người bạn đời trong kinh doanh.'
                 ],
                 quote: {
                     label: 'Sợi chỉ đỏ xuyên suốt 30 năm',
-                    text: '“Công nghệ có thể thay đổi bằng AI, Big Data hay tự động hóa quy trình, phần mềm có thể nâng cấp từ phiên bản này sang phiên bản khác. Nhưng tinh thần trách nhiệm, sự Am hiểu nghiệp vụ sâu sắc và lòng Tận tâm đồng hành của con người FAST là giá trị độc bản, không một thuật toán nào có thể sao chép.”'
+                    text: '“Công nghệ có thể thay đổi bằng AI, Big Data hay tự động hóa quy trình, phần mềm có thể nâng cấp từ phiên bản này sang phiên bản khác. Nhưng tinh thần trách nhiệm, sự Am hiểu nghiệp vụ sâu sắc và lòng Tận tâm đồng hành của con người Công ty Demo ABC là giá trị độc bản, không một thuật toán nào có thể sao chép.”'
                 },
                 images: [
-                    { src: 'assets/FAST_001.webp', title: 'Mỗi cuộc gọi — Một niềm tin', caption: 'Truyện tranh 10 khung: hành trình của một FASTer từ ngày đầu nhận việc đến lời hứa “Am hiểu nghiệp vụ, Tận tâm đồng hành”.' }
+                    { src: 'assets/FAST_001.webp', title: 'Mỗi cuộc gọi — Một niềm tin', caption: 'Truyện tranh 10 khung: hành trình của một thành viên từ ngày đầu nhận việc đến lời hứa “Am hiểu nghiệp vụ, Tận tâm đồng hành”.' }
                 ]
             },
             {
                 heading: 'Lời Kết: Khơi Dậy Tinh Thần Faster – Vững Bước Hướng Tới Tương Lai',
                 paragraphs: [
-                    'Nhân cột mốc 30 năm vinh quang, FAST xin nghiêng mình tri ân tất cả các thế hệ cán bộ nhân viên – những người đã hiến dâng thanh xuân, gửi gắm cuộc đời để biến FAST thành ngôi nhà thứ hai trọn vẹn yêu thương. Cảm ơn những mái đầu xanh đã dám dấn thân, cảm ơn những mái đầu muối tiêu đã kiên cường giữ lửa!',
+                    'Nhân cột mốc 30 năm vinh quang, Công ty Demo ABC xin nghiêng mình tri ân tất cả các thế hệ cán bộ nhân viên – những người đã hiến dâng thanh xuân, gửi gắm cuộc đời để biến Công ty Demo ABC thành ngôi nhà thứ hai trọn vẹn yêu thương. Cảm ơn những mái đầu xanh đã dám dấn thân, cảm ơn những mái đầu muối tiêu đã kiên cường giữ lửa!',
                     'Hỡi các chiến binh Faster! Hành trình phía trước của kỷ nguyên số đang mở ra với những đỉnh cao mới đầy thách thức. Hãy giữ vững sự kiêu hãnh trong tim, phát huy tối đa nội lực "Am hiểu nghiệp vụ" và thắp sáng hơn nữa ngọn lửa "Tận tâm đồng hành". Sát cánh bên nhau, chúng ta nhất định sẽ viết tiếp những trang sử mới còn rực rỡ và tự hào hơn nữa!',
-                    'Cảm ơn các bạn, vì đã là một phần tài sản vô giá của FAST 30 năm!'
+                    'Cảm ơn các bạn, vì đã là một phần tài sản vô giá của Công ty Demo ABC 30 năm!'
                 ],
                 images: []
             }
@@ -6737,7 +6737,7 @@ const FAST_STORIES = [
     },
     {
         "id": "lang-nghe-de-thau-hieu",
-        "category": "CON NGƯỜI FAST · NHÂN VIÊN XUẤT SẮC 2025",
+        "category": "CON NGƯỜI DEMO ABC · NHÂN VIÊN XUẤT SẮC 2025",
         "title": "Lắng Nghe Để Thấu Hiểu, Vững Chuyên Môn Để Đồng Hành",
         "excerpt": "Những câu chuyện từ các Fasters Chăm sóc khách hàng xuất sắc năm 2025 cho thấy, để mang lại dịch vụ tốt, người làm nghề cần thấu hiểu công việc của khách hàng, vững vàng chuyên môn và tận tâm trong từng yêu cầu hỗ trợ.",
         "lead": "Những câu chuyện từ các Fasters Chăm sóc khách hàng xuất sắc năm 2025 cho thấy, để mang lại dịch vụ tốt, người làm nghề cần thấu hiểu công việc của khách hàng, vững vàng chuyên môn và tận tâm trong từng yêu cầu hỗ trợ.",
@@ -6750,7 +6750,7 @@ const FAST_STORIES = [
             {
                 "heading": "",
                 "paragraphs": [
-                    "Tại chương trình tất niên 2025, FAST vinh danh 12 nhân viên xuất sắc thuộc bộ phận Bảo hành và PDV: TiếnND, HoàngL, ThanhLT, KiênNĐ, SơnQH, HùngHVN, HằngLTT, TuấnMLA, LyBK, TrangPTH, AnhLM và ChiNTK.",
+                    "Tại chương trình tất niên 2025, Công ty Demo ABC vinh danh 12 nhân viên xuất sắc thuộc bộ phận Bảo hành và PDV: TiếnND, HoàngL, ThanhLT, KiênNĐ, SơnQH, HùngHVN, HằngLTT, TuấnMLA, LyBK, TrangPTH, AnhLM và ChiNTK.",
                     "Qua chia sẻ của anh SơnQH, chị LyBK, chị ChiNTK và chị TrangPTH, công việc chăm sóc khách hàng hiện lên với những tình huống gần gũi, thể hiện sự kết hợp giữa hiểu nghiệp vụ, làm chủ chuyên môn và trách nhiệm đồng hành cùng khách hàng."
                 ],
                 "images": [
@@ -6801,8 +6801,8 @@ const FAST_STORIES = [
                 "heading": "Không ngừng học hỏi để đồng hành tốt hơn",
                 "paragraphs": [
                     "Danh hiệu Nhân viên xuất sắc năm 2025 ghi nhận những nỗ lực bền bỉ của các Fasters. Đây là lần thứ tư anh SơnQH nhận giải thưởng, lần thứ ba với chị LyBK, lần thứ hai với chị ChiNTK và lần đầu tiên với chị TrangPTH.",
-                    "Bước sang năm 2026, các anh chị đều hướng đến việc tiếp tục nâng cao kiến thức nghiệp vụ, hoàn thiện kỹ năng chuyên môn và chất lượng hỗ trợ. Chị LyBK cũng kỳ vọng sản phẩm FAST ngày càng đáp ứng tốt nhu cầu thực tế, tạo thêm niềm tin để khách hàng tiếp tục lựa chọn.",
-                    "Từ những câu chuyện ấy, tinh thần “Am hiểu nghiệp vụ – Tận tâm đồng hành” được thể hiện bằng những hành động cụ thể: hiểu công việc và khó khăn của khách hàng, vận dụng chuyên môn để tìm giải pháp phù hợp và kiên trì đồng hành đến khi vấn đề được giải quyết. Đó cũng là cách đội ngũ Chăm sóc khách hàng FAST từng ngày nâng cao chất lượng dịch vụ và xây dựng mối quan hệ bền vững với khách hàng."
+                    "Bước sang năm 2026, các anh chị đều hướng đến việc tiếp tục nâng cao kiến thức nghiệp vụ, hoàn thiện kỹ năng chuyên môn và chất lượng hỗ trợ. Chị LyBK cũng kỳ vọng sản phẩm Công ty Demo ABC ngày càng đáp ứng tốt nhu cầu thực tế, tạo thêm niềm tin để khách hàng tiếp tục lựa chọn.",
+                    "Từ những câu chuyện ấy, tinh thần “Am hiểu nghiệp vụ – Tận tâm đồng hành” được thể hiện bằng những hành động cụ thể: hiểu công việc và khó khăn của khách hàng, vận dụng chuyên môn để tìm giải pháp phù hợp và kiên trì đồng hành đến khi vấn đề được giải quyết. Đó cũng là cách đội ngũ Chăm sóc khách hàng Công ty Demo ABC từng ngày nâng cao chất lượng dịch vụ và xây dựng mối quan hệ bền vững với khách hàng."
                 ],
                 "images": []
             }
@@ -6863,7 +6863,7 @@ function renderStoriesList() {
     if (typeof lucide !== 'undefined') lucide.createIcons();
 }
 
-// Tab E-Magazine (trang Về F30N): các bài khác ngoài bài nổi bật
+// Tab E-Magazine (trang Về Demo ABC): các bài khác ngoài bài nổi bật
 const EMAG_FEATURED_STORY_ID = 'ba-thap-ky-xoay-van';
 function renderEmagMoreStories() {
     const el = document.getElementById('cnfast-emag-more');
@@ -7049,8 +7049,8 @@ let sportRefereeMode = false;
 const SPORT_DISCIPLINE_CONFIG = {
     'Pickleball': {
         icon: '🏓',
-        eyebrow: '🏓 F30N · PICKLEBALL CUP · FAST 30TH ANNIVERSARY',
-        title: 'Giải Đấu Pickleball F30N',
+        eyebrow: '🏓 PICKLEBALL CUP · DEMO ABC 30TH ANNIVERSARY',
+        title: 'Giải Đấu Pickleball Demo ABC',
         desc: '',
         opsRule: 'Thể thức MLP cuộn sóng mỗi 5 điểm · Chạm 45 điểm · Vòng tròn 1 lượt giữa 3 đội FHN, FDN, FSG.',
         pointsRule: 'Thắng +1đ · Thua 0đ (Chạm 45 điểm)',
@@ -7066,8 +7066,8 @@ const SPORT_DISCIPLINE_CONFIG = {
     },
     'Bóng đá': {
         icon: '⚽',
-        eyebrow: '⚽ F30N · FOOTBALL CUP · FAST 30TH ANNIVERSARY',
-        title: 'Giải Đấu Bóng Đá F30N',
+        eyebrow: '⚽ FOOTBALL CUP · DEMO ABC 30TH ANNIVERSARY',
+        title: 'Giải Đấu Bóng Đá Demo ABC',
         desc: '',
         opsRule: 'Thi đấu vòng tròn 1 lượt giữa 3 đội FHN, FDN, FSG · Thắng 3đ, Hòa 1đ, Thua 0đ.',
         pointsRule: 'Thắng +3đ · Hòa +1đ · Thua 0đ',
@@ -7083,8 +7083,8 @@ const SPORT_DISCIPLINE_CONFIG = {
     },
     'Cầu lông': {
         icon: '🏸',
-        eyebrow: '🏸 F30N · BADMINTON CUP · FAST 30TH ANNIVERSARY',
-        title: 'Giải Đấu Cầu Lông F30N',
+        eyebrow: '🏸 BADMINTON CUP · DEMO ABC 30TH ANNIVERSARY',
+        title: 'Giải Đấu Cầu Lông Demo ABC',
         desc: '',
         opsRule: 'Thi đấu đồng đội vòng tròn 1 lượt giữa 3 đội FHN, FDN, FSG · Chạm 21 điểm / ván hoặc theo điều lệ BTC.',
         pointsRule: 'Thắng +1đ · Thua 0đ (Chạm 21 điểm)',
@@ -7105,9 +7105,9 @@ function createDefaultSportState(sportName) {
     return {
         rosterLocked: false,
         teams: {
-            FHN: { id: 'FHN', name: 'Đội FHN · FAST Hà Nội', badge: 'CHI NHÁNH HÀ NỘI' },
-            FDN: { id: 'FDN', name: 'Đội FDN · FAST Đà Nẵng', badge: 'CHI NHÁNH ĐÀ NẴNG' },
-            FSG: { id: 'FSG', name: 'Đội FSG · FAST Sài Gòn', badge: 'CHI NHÁNH TP.HCM' }
+            FHN: { id: 'FHN', name: 'Đội FHN · Công ty Demo ABC Hà Nội', badge: 'CHI NHÁNH HÀ NỘI' },
+            FDN: { id: 'FDN', name: 'Đội FDN · Công ty Demo ABC Đà Nẵng', badge: 'CHI NHÁNH ĐÀ NẴNG' },
+            FSG: { id: 'FSG', name: 'Đội FSG · Công ty Demo ABC Sài Gòn', badge: 'CHI NHÁNH TP.HCM' }
         },
         customOrder: { FHN: [], FDN: [], FSG: [] },
         removedIds: [],
@@ -7700,7 +7700,7 @@ function renderSportTournamentView() {
 
     // Render Tab 2: Điều hành giải (BXH + Lượt trận)
     const opsHeading = document.getElementById('st-ops-heading');
-    if (opsHeading) opsHeading.textContent = `Điều Hành Giải · ${activeSportTourney} F30N`;
+    if (opsHeading) opsHeading.textContent = `Điều Hành Giải · ${activeSportTourney} Demo ABC`;
     const opsRule = document.getElementById('st-ops-rule-desc');
     if (opsRule) opsRule.textContent = cfg.opsRule;
     const ptsBadge = document.getElementById('st-points-rule-badge');

@@ -1,4 +1,4 @@
-// ==================== F30N · MÀN HÌNH TRỌNG TÀI (điện thoại) ====================
+// ==================== Demo ABC · MÀN HÌNH TRỌNG TÀI (điện thoại) ====================
 // Nạp SAU app-fixed.js. Dùng lại logic ghi điểm sẵn có (updateSportMatchScore / saveSportMatchScore)
 // nên Rules & phân quyền giữ nguyên: trọng tài chỉ ghi scoreA/scoreB/isLive/finished.
 //  - Bấm vào nửa màn hình của đội để +1, nút −1 riêng, Hoàn tác, Đổi bên sân

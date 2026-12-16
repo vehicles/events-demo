@@ -30,5 +30,5 @@ http.createServer((req, res) => {
         res.end(data);
     });
 }).listen(PORT, '127.0.0.1', () => {
-    console.log(`F30N đang chạy tại: http://localhost:${PORT}/   (Ctrl+C để dừng)`);
+    console.log(`Demo ABC đang chạy tại: http://localhost:${PORT}/   (Ctrl+C để dừng)`);
 });

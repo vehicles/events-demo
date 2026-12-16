@@ -1,8 +1,8 @@
 /* =====================================================================
- * NỀN SÂN KHẤU CHUNG CHO SỰ KIỆN FAST 30 NĂM
+ * NỀN SÂN KHẤU CHUNG CHO SỰ KIỆN DEMO ABC 30 NĂM
  * Dùng chung cho: Welcome reel, Slide vinh danh, Bảng vàng, Vòng quay may mắn.
  * - Nền teal sâu + quầng vàng, tia sáng xoay chậm, sàn lưới phối cảnh, hạt lấp lánh
- * - Logo FAST 30 trong khung kính
+ * - Logo Công ty Demo ABC 30 trong khung kính
  * - Con số "30" khối 3D mạ vàng (đùn khối + mặt gradient + vệt sáng lướt)
  * Gọi: f30MountStage(element, { logo: 'tl' | 'bl' | 'none', num: 'right' | 'center' })
  * ===================================================================== */
@@ -320,11 +320,11 @@
         document.head.appendChild(st);
     }
 
-    const EMB_INNER = '<div class="f30s-3d"><span class="f30s-ext">30</span><span class="f30s-face">30</span><span class="f30s-shine">30</span></div><div class="f30s-emb-side"><span class="a">FAST</span><span class="b">NĂM</span><span class="c">1997 – 2027</span></div>';
+    const EMB_INNER = '<div class="f30s-3d"><span class="f30s-ext">30</span><span class="f30s-face">30</span><span class="f30s-shine">30</span></div><div class="f30s-emb-side"><span class="a">Công ty Demo ABC</span><span class="b">NĂM</span><span class="c">1997 – 2027</span></div>';
 
     function stageHtml(opt) {
         const logo = opt.logo && opt.logo !== 'none'
-            ? `<div class="f30s-logo ${opt.logo}"><img src="${LOGO}" alt="FAST 30 năm"><span>Kỷ niệm 30 năm<b>1997 · 2027</b></span></div>` : '';
+            ? `<div class="f30s-logo ${opt.logo}"><img src="${LOGO}" alt="Công ty Demo ABC 30 năm"><span>Kỷ niệm 30 năm<b>1997 · 2027</b></span></div>` : '';
         return `
             <div class="f30s-rays"></div>
             <div class="f30s-sparks"></div><div class="f30s-sparks2"></div>
