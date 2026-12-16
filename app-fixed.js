@@ -4414,7 +4414,7 @@ function downloadICS() {
 }
 
 const mockupDetails = {
-    polo: { title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo xanh Teal thêu logo Công ty Demo ABC 30 nền trắng viền vàng tại ngực trái.', specs: ['<strong>Chất liệu:</strong> Cá sấu thoáng mát', '<strong>Kích cỡ:</strong> S – 3XL'] },
+    polo: { title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo màu chủ đạo thêu logo Công ty Demo ABC 30 nền trắng viền vàng tại ngực trái.', specs: ['<strong>Chất liệu:</strong> Cá sấu thoáng mát', '<strong>Kích cỡ:</strong> S – 3XL'] },
     badge: { title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh cá nhân tích hợp mã QR hỗ trợ check-in và kết nối.', specs: ['<strong>Kích thước:</strong> 9cm x 12cm'] },
     stage: { title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED trung tâm tại đêm Gala kỷ niệm 30 năm.', specs: ['<strong>Thời gian:</strong> 18:00 ngày 11/07/2027'] },
     flag: { title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền.', specs: ['<strong>Kích thước cờ:</strong> 0.8m x 2.2m'] }
@@ -4442,8 +4442,8 @@ const resortGallery = [
 ];
 
 const mockupGallery = [
-    { key: 'polo', src: 'assets/polo-30.webp', title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo xanh Teal (var(--th-00979c,#00979C)) phối viền cam (var(--th-ff6b35,#FF6B35)), logo Công ty Demo ABC 30 Năm thêu ngực trái.' },
-    { key: 'badge', src: 'assets/badge-30.webp', title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh Công ty Demo ABC 30 Năm tông Teal – Vàng kim kèm ảnh chân dung và mã QR.' },
+    { key: 'polo', src: 'assets/polo-30.webp', title: 'Áo Polo Đồng Phục Công ty Demo ABC 30 Năm', desc: 'Áo polo theo màu chủ đạo của sự kiện, phối viền màu nhấn, logo Công ty Demo ABC thêu ngực trái.' },
+    { key: 'badge', src: 'assets/badge-30.webp', title: 'Thẻ Đại Biểu & Dây Đeo QR', desc: 'Thẻ định danh Công ty Demo ABC 30 Năm tông màu chủ đạo – vàng kim kèm ảnh chân dung và mã QR.' },
     { key: 'stage', src: 'assets/stage-30.webp', title: 'Backdrop Sân Khấu Chính Gala Dinner', desc: 'Màn hình LED sân khấu Gala với logo Công ty Demo ABC 30 Năm và thông điệp "Am hiểu nghiệp vụ, Tận tâm đồng hành".' },
     { key: 'flag', src: 'assets/flag-30.webp', title: 'Banner & Cờ Phướn Đón Khách', desc: 'Hệ thống cờ phướn và standee chào đón các đoàn 3 miền tại Quảng Bình.' }
 ];
@@ -4582,7 +4582,11 @@ function renderLightboxSlide() {
     if (!item) return;
     initLightboxGestures();
     resetLightboxZoom();
-    document.getElementById('lightbox-img').src = item.src;
+    const lbImg = document.getElementById('lightbox-img');
+    lbImg.src = item.src;
+    lbImg.dataset.cur = item.src;
+    // Ảnh ấn phẩm: đổi màu theo màu chủ đạo BTC chọn
+    if (item.key && window.F30Theme) F30Theme.themedSrc(item.src).then(u => { if (lbImg.dataset.cur === item.src) lbImg.src = u; }).catch(() => {});
     document.getElementById('lightbox-title').textContent = item.title;
     document.getElementById('lightbox-desc').textContent = item.desc;
     document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${activeLightboxItems.length}`;

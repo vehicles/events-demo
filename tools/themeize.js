@@ -51,6 +51,7 @@ function transform(src) {
         if (!family(hex)) return m;
         const prev = s[i - 1] || '';
         if (!CSS_PREV.test(prev)) return m;
+        if (prev === '(' && /\s/.test(s[i - 2] || '')) return m;   // "(#xxx)" trong câu chữ, không phải CSS
         if (/\s/.test(prev)) {                          // "solid #xxx" được; "= '#xxx'" thì không
             let j = i - 1; while (j >= 0 && /\s/.test(s[j])) j--;
             if (s[j] === '=' || s[j] === "'" || s[j] === '"' || s[j] === '`') return m;

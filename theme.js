@@ -84,6 +84,7 @@
             root.setProperty('--th-' + hex, '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join(''));
             root.setProperty('--thr-' + hex, rgb.join(','));
         }
+        if (typeof refreshImages === 'function') refreshImages();
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', current.primary ? color('#00686B') : '#00686B');
         try {
@@ -101,8 +102,84 @@
         return '#' + shift(h, fam, target).map(v => v.toString(16).padStart(2, '0')).join('');
     }
 
+    // ---------- Ảnh ấn phẩm (img[data-theme-img]): đổi vùng màu teal theo màu chủ đạo ----------
+    // Chỉ đổi họ màu chủ đạo: cam/vàng trong ảnh trùng sắc với da người, sàn gỗ nên giữ nguyên.
+    const imgCache = new Map();      // "src|#RRGGBB" -> Promise<objectURL>
+    const IMG_MAX_W = 1000;
+
+    function recolorImage(src, target) {
+        const key = src + '|' + target;
+        if (imgCache.has(key)) return imgCache.get(key);
+        const job = new Promise((resolve, reject) => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.onload = () => {
+                const scale = Math.min(1, IMG_MAX_W / img.naturalWidth);
+                const w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+                const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+                const ctx = cv.getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(img, 0, 0, w, h);
+                const data = ctx.getImageData(0, 0, w, h); const px = data.data;
+                const [ah, as, al] = rgbToHsl(hexToRgb(DEFAULTS.primary));
+                const [th, ts, tl] = rgbToHsl(hexToRgb(target));
+                const dh = th - ah, ks = ts / (as || 1);
+                for (let i = 0; i < px.length; i += 4) {
+                    const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+                    const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+                    if (d < 0.06) continue;
+                    let hh = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+                    hh *= 60;
+                    // Trọng số: 1 trong khoảng 168–198°, giảm dần 14° hai bên
+                    const wHue = hh >= 168 && hh <= 198 ? 1 : hh > 154 && hh < 168 ? (hh - 154) / 14 : hh > 198 && hh < 212 ? (212 - hh) / 14 : 0;
+                    if (!wHue) continue;
+                    const l = (max + min) / 2, sat = d / (1 - Math.abs(2 * l - 1));
+                    const wSat = Math.min(1, Math.max(0, (sat - 0.12) / 0.15));
+                    const wt = wHue * wSat;
+                    if (!wt) continue;
+                    const nl = tl >= al ? l + (1 - l) * (tl - al) / (1 - al) : l * tl / al;
+                    const [nr, ng, nb] = hslToRgb(hh + dh, Math.min(1, sat * ks), Math.max(0, Math.min(1, nl)));
+                    px[i] = px[i] + (nr - px[i]) * wt;
+                    px[i + 1] = px[i + 1] + (ng - px[i + 1]) * wt;
+                    px[i + 2] = px[i + 2] + (nb - px[i + 2]) * wt;
+                }
+                ctx.putImageData(data, 0, 0);
+                cv.toBlob(bl => bl ? resolve(URL.createObjectURL(bl)) : reject(new Error('toBlob')), 'image/jpeg', 0.88);
+            };
+            img.onerror = reject;
+            img.src = src;
+        });
+        imgCache.set(key, job);
+        job.catch(() => imgCache.delete(key));
+        return job;
+    }
+
+    // Trả về src đã đổi màu (Promise). Màu mặc định -> trả lại src gốc.
+    function themedSrc(src) {
+        const t = current.primary;
+        if (!t || t === DEFAULTS.primary) return Promise.resolve(src);
+        return recolorImage(src, t);
+    }
+
+    let imgTimer = null;
+    function refreshImages() {
+        clearTimeout(imgTimer);
+        imgTimer = setTimeout(() => {
+            document.querySelectorAll('img[data-theme-img]').forEach(el => {
+                const orig = el.dataset.themeImg || el.getAttribute('src');
+                if (!el.dataset.themeImg) el.dataset.themeImg = orig;
+                themedSrc(orig).then(u => {
+                    if (el.getAttribute('src') === u) return;
+                    // Giải mã trước rồi mới đổi src để ảnh không bị trắng trong lúc chuyển
+                    const pre = new Image(); pre.src = u;
+                    (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => { el.src = u; });
+                }).catch(() => { el.src = orig; });
+            });
+        }, 200);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', refreshImages); else refreshImages();
+
     window.F30Theme = {
-        DEFAULTS, PRESETS, apply, color, normalize,
+        DEFAULTS, PRESETS, apply, color, normalize, themedSrc, refreshImages,
         get: () => Object.assign({}, DEFAULTS, current),
         isCustom: () => Object.keys(current).some(k => current[k] !== DEFAULTS[k]),
     };
