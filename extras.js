@@ -25,7 +25,7 @@ function f30xIsOpen(id) {
 }
 
 function f30xBadgeLink(code) {
-    const base = location.protocol === 'file:' ? 'https://f30n.fast.com.vn/' : `${location.origin}${location.pathname}`;
+    const base = location.protocol === 'file:' ? location.href : `${location.origin}${location.pathname}`;
     return `${base}?the=${encodeURIComponent(code)}`;
 }
 
