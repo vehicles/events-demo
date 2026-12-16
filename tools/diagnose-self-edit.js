@@ -4,7 +4,7 @@ const path = require('path');
 const admin = require('firebase-admin');
 admin.initializeApp({
     credential: admin.credential.cert(require(path.join(__dirname, 'service-account.json'))),
-    databaseURL: process.env.F30N_DB_URL || 'https://f30n-d8bbb-default-rtdb.asia-southeast1.firebasedatabase.app'
+    databaseURL: process.env.F30N_DB_URL || 'https://events-demo-2027tt-default-rtdb.asia-southeast1.firebasedatabase.app'
 });
 const db = admin.database();
 
